@@ -86,7 +86,7 @@ public abstract class ContainerScreenMixin extends AbstractContainerScreen<Chest
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         if (this.quickMenuEnabled) {
             graphics.fill(0, 0, this.width, this.height, 0xFF101014);
-            graphics.centeredString(this.font, this.title, this.width / 2, 16, 0xFFFFFF);
+            graphics.centeredText(this.font, this.title, this.width / 2, 16, 0xFFFFFFFF);
         }
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
