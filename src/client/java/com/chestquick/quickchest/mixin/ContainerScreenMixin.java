@@ -11,6 +11,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ChestMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
@@ -82,8 +85,30 @@ public abstract class ContainerScreenMixin extends AbstractContainerScreen<Chest
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         if (this.quickMenuEnabled) {
-            graphics.fill(0, 0, this.width, this.height, 0xCC101014);
+            graphics.fill(0, 0, this.width, this.height, 0xFF101014);
+            graphics.centeredString(this.font, this.title, this.width / 2, 16, 0xFFFFFF);
         }
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        if (!this.quickMenuEnabled) {
+            super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        }
+    }
+
+    @Inject(method = "extractContents", at = @At("HEAD"), cancellable = true)
+    private void hideChestContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+        if (this.quickMenuEnabled) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "extractLabels", at = @At("HEAD"), cancellable = true)
+    private void hideChestLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
+        if (this.quickMenuEnabled) {
+            ci.cancel();
+        }
     }
 }
