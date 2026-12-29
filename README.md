@@ -5,4 +5,4 @@ First Number: Means nothing, usally a big drop on a new one though. \
 Second Number: Major Update. \
 Third Number: Small Bug Fix or Minecraft Version Update. \
 Compatibility: \
-1.0.0: 26.3 \
+1.0.0: 26.3 
