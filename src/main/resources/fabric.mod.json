@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "quickchest",
+  "version": "1.0.0",
+  "name": "Quick Chest Actions",
+  "description": "Adds quick action buttons to chest GUIs.",
+  "authors": ["Swashbuckle007"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.quickchest.QuickChestClient"
+    ]
+  },
+  "mixins": [
+    "quickchest.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
