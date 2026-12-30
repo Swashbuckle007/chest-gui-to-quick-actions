@@ -6,4 +6,5 @@ Second Number: Major Update. \
 Third Number: Small Bug Fix or Minecraft Version Update. \
 Compatibility: \
 1.0.0: 26.3 \
-1.0.1: 26.3
+1.0.1: 26.3 \
+1.0.2: 26.3
