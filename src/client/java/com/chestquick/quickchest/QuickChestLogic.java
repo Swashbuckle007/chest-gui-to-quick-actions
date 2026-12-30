@@ -1,4 +1,4 @@
-package com.example.quickchest;
+package com.chestquick.quickchest;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,10 +20,6 @@ public class QuickChestLogic {
         return path.endsWith("_stained_glass_pane") || path.equals("barrier");
     }
 
-    /**
-     * Heuristic: returns true if a chest likely is a server-issued GUI
-     * (contains 2 or more filler glass panes or barriers).
-     */
     public static boolean looksLikeServerMenu(ChestMenu menu) {
         int containerSlots = menu.getRowCount() * 9;
         int fillerCount = 0;
@@ -37,9 +33,6 @@ public class QuickChestLogic {
         return fillerCount >= 2;
     }
 
-    /**
-     * Collects all clickable (non-empty, non-filler) items from the top container.
-     */
     public static List<MenuAction> extractActions(ChestMenu menu) {
         List<MenuAction> actions = new ArrayList<>();
         int containerSlots = menu.getRowCount() * 9;
@@ -53,9 +46,6 @@ public class QuickChestLogic {
         return actions;
     }
 
-    /**
-     * Sends a normal left-click packet to the server for the given slot.
-     */
     public static void clickSlot(ChestMenu menu, int slotIndex) {
         Minecraft client = Minecraft.getInstance();
         if (client.gameMode == null || client.player == null) return;
